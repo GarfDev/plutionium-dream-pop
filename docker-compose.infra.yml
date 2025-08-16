@@ -1,0 +1,25 @@
+
+networks:
+  infra-network:
+    name: infra-network
+    driver: bridge
+
+volumes:
+  kafka_data:
+  zookeeper_data:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+services:
+  # This compose file orchestrates all infrastructure services
+  # Individual services are defined in their respective folders
+  placeholder:
+    image: hello-world
+    networks:
+      - infra-network
+
+# Import individual compose files
+include:
+  - path: ./infra/kafka/docker-compose.yml
